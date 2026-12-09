@@ -6,12 +6,12 @@ endif()
 include(${CMAKE_CURRENT_SOURCE_DIR}/wire/cmake/BasaltVcpkg.cmake)
 
 project(basalt-kiln
-    VERSION 26.3.0
+    VERSION 26.4.0
     DESCRIPTION "Kiln: builds, checks and packs WebAssembly plugins for Basalt"
     LANGUAGES C CXX
 )
 
-set(BASALT_VERSION "26.3.0-dev" CACHE STRING "Version stamped into the binary")
+set(BASALT_VERSION "26.4.0-dev" CACHE STRING "Version stamped into the binary")
 option(BASALT_BUILD_TESTS "Build the test executables" ON)
 option(BASALT_WERROR "Treat warnings as errors" OFF)
 set(BASALT_SANITIZE "" CACHE STRING "Comma-separated sanitizers: address, undefined, thread")
