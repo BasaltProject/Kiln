@@ -80,4 +80,4 @@ Needs CMake 3.28+, Ninja and Clang.
 
 ## License
 
-[GPL-3.0-only](LICENSE).
+[GPL-3.0-only](LICENSE), except the plugin SDKs in [`sdk/`](sdk/LICENSE) and the project templates in [`templates/`](templates/LICENSE), which are MIT.
