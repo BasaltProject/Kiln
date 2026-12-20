@@ -93,6 +93,7 @@ std::vector<std::string_view> toolchainsFor(std::string_view name) {
         case Language::Java:
             return {"teavm", "jre", "zig"};
         case Language::CSharp:
+        case Language::Lua:
             return {};
         }
     }

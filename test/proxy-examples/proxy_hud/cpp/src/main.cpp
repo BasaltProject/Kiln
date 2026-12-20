@@ -5,9 +5,12 @@ static basalt::proxy::core::Player target;
 static void step(const char* name, int code) {
     char line[64];
     int n = 0;
-    for (const char* p = "hud "; *p != 0; ++p) line[n++] = *p;
-    for (const char* p = name; *p != 0; ++p) line[n++] = *p;
-    for (const char* p = code == 0 ? " ok" : " failed"; *p != 0; ++p) line[n++] = *p;
+    for (const char* p = "hud "; *p != 0; ++p)
+        line[n++] = *p;
+    for (const char* p = name; *p != 0; ++p)
+        line[n++] = *p;
+    for (const char* p = code == 0 ? " ok" : " failed"; *p != 0; ++p)
+        line[n++] = *p;
     line[n] = 0;
     basalt::proxy::log::log_info(line);
 }

@@ -2,6 +2,7 @@
 
 #include "AbiTable.hpp"
 #include "Languages.hpp"
+#include "LuaCheck.hpp"
 #include "Targets.hpp"
 #include "WasmCheck.hpp"
 
@@ -87,11 +88,16 @@ std::vector<Diagnostic> verifyPlugin(const fs::path& root, std::optional<std::st
     }
     const std::optional<std::string_view> main = table->string("main");
     if (!main.has_value()) {
-        problem("missing `main` (a .wasm module)");
+        problem("missing `main` (a .wasm module or a .lua script)");
+        return found;
+    }
+    if (isLuaMain(std::string{*main})) {
+        const std::vector<Diagnostic> scriptProblems = verifyLua(root, std::string{*main});
+        found.insert(found.end(), scriptProblems.begin(), scriptProblems.end());
         return found;
     }
     if (!isWasmMain(std::string{*main})) {
-        problem("`main` must name a .wasm module");
+        problem("`main` must name a .wasm module or a .lua script");
         return found;
     }
     const fs::path module = builtModulePath(root, std::string{*main});

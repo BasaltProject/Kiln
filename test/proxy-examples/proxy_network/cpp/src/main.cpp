@@ -38,7 +38,9 @@ static void info_with(const char* prefix, const char* text, int length) {
     basalt::proxy::log::log_info(line);
 }
 
-static bool open_map(int status, char* buffer, basalt::proxy::values::Value& root) { return status >= 0 && root.open(buffer, status); }
+static bool open_map(int status, char* buffer, basalt::proxy::values::Value& root) {
+    return status >= 0 && root.open(buffer, status);
+}
 
 static void text_of(const basalt::proxy::values::Value& map, const char* key, const char*& text, int& length) {
     text = "";
