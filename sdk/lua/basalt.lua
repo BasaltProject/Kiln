@@ -333,3 +333,18 @@ function basalt.trades(profession, level, spec) end
 ---@param name string plugin channel, listed in the manifest
 ---@param fn fun(message: basalt.Packet)
 function basalt.channel(name, fn) end
+---@type {keys: fun(): string[], get: fun(key: string): string?, set: fun(key: string, value: any): boolean}
+basalt.settings = {}
+---@type {rate: fun(rate?: number): number?, frozen: fun(frozen?: boolean): boolean?, step: fun(count?: integer): boolean, sprint: fun(count: integer): boolean, stop_sprint: fun(): boolean, pace: fun(): {tps_1m: number, tps_5m: number, tps_15m: number, mean_tick_ms: number}, times: fun(): integer[]}
+basalt.tick = {}
+---@type {is_banned: fun(who: string): boolean, is_whitelisted: fun(who: string): boolean, is_operator: fun(who: string): boolean, known: fun(who: string): table?, statistic: fun(uuid: string, key: string, value?: integer): integer|boolean, last_death: fun(uuid: string): table?}
+basalt.access = {}
+---@type {list: fun(): string[], create: fun(id: string): boolean, restart: fun(id: string): boolean, remove: fun(id: string): boolean, elapsed: fun(id: string): number?}
+basalt.stopwatch = {}
+---@param audience? ("players"|"console")[] players by default
+---@return integer reached
+function basalt.say(text, args, audience) end
+---@return string
+function basalt.fill(text, player) end
+---@param on_answer fun(profile: {uuid: string, name: string, texture: string, signature: string}?)
+function basalt.lookup_profile(name, on_answer) end
