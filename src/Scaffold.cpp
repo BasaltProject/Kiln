@@ -52,10 +52,15 @@ std::string scaffold(const fs::path& root, std::string_view id, std::string_view
         std::string relative{file->path.substr(file->path.find('/') + 1)};
         if (relative == "gitignore") {
             relative = ".gitignore";
+        } else if (relative == "luarc.json") {
+            relative = ".luarc.json";
         }
         fs::create_directories((folder / relative).parent_path());
-        if (!wire::io::fileIO::writeText((folder / relative).string(),
-                                         replaced(file->contents, id, name, languageName))) {
+        std::string contents = replaced(file->contents, id, name, languageName);
+        if (language == Language::Lua && relative == "plugin.toml") {
+            contents.replace(contents.find("plugin.wasm"), 11, "main.lua");
+        }
+        if (!wire::io::fileIO::writeText((folder / relative).string(), contents)) {
             return "could not write " + (folder / relative).string();
         }
     }

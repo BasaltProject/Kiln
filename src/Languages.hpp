@@ -8,7 +8,7 @@
 
 namespace basalt::kiln {
 
-enum class Language { Cpp, C, Zig, Rust, AssemblyScript, Go, Kotlin, CSharp, Java };
+enum class Language { Cpp, C, Zig, Rust, AssemblyScript, Go, Kotlin, CSharp, Java, Lua };
 
 struct LanguageInfo {
     Language language;
@@ -16,7 +16,8 @@ struct LanguageInfo {
     std::string_view title;
 };
 
-inline constexpr std::array<LanguageInfo, 9> kLanguages{{
+inline constexpr std::array<LanguageInfo, 10> kLanguages{{
+    {Language::Lua, "lua", "Lua"},
     {Language::Cpp, "cpp", "C++"},
     {Language::C, "c", "C"},
     {Language::Zig, "zig", "Zig"},

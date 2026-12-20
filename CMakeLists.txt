@@ -41,7 +41,7 @@ kiln_embed_tree(${CMAKE_CURRENT_BINARY_DIR}/EmbeddedTemplates.cpp kTemplateFiles
 kiln_embed_tree(${CMAKE_CURRENT_BINARY_DIR}/EmbeddedAbi.cpp kAbiFiles ${CMAKE_CURRENT_SOURCE_DIR}/wire/wire-wasm/abi)
 
 add_library(kiln-core STATIC
-    src/Archive.cpp src/Build.cpp src/Commands.cpp src/FileLock.cpp src/Http.cpp src/Languages.cpp src/Pack.cpp
+    src/Archive.cpp src/Build.cpp src/Commands.cpp src/FileLock.cpp src/Http.cpp src/Languages.cpp src/LuaCheck.cpp src/Pack.cpp
     src/Plugin.cpp src/Process.cpp src/Project.cpp src/Scaffold.cpp src/Sha256.cpp src/Toolchain.cpp
     src/ToolchainPins.cpp src/Tools.cpp src/Update.cpp src/UpdateInstall.cpp src/UpdateRelease.cpp
     src/Wasm.cpp src/WasmCheck.cpp src/Xz.cpp
@@ -50,7 +50,7 @@ add_library(kiln-core STATIC
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/packaging/update-public.pem" KILN_UPDATE_PUBLIC_KEY)
 configure_file(packaging/UpdateKey.hpp.in ${CMAKE_CURRENT_BINARY_DIR}/UpdateKey.hpp @ONLY)
 target_include_directories(kiln-core PUBLIC src PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries(kiln-core PUBLIC basalt::wire-plugins basalt::mbedtls basalt::zlib basalt::platform basalt::warnings
+target_link_libraries(kiln-core PUBLIC basalt::wire-plugins basalt::wire-lua basalt::mbedtls basalt::zlib basalt::platform basalt::warnings
     basalt::sanitizers basalt::parity)
 if(WIN32)
     target_link_libraries(kiln-core PUBLIC crypt32 ws2_32 msi)
@@ -61,6 +61,7 @@ set_source_files_properties(src/BuildInfo.cpp PROPERTIES COMPILE_DEFINITIONS BAS
 target_link_libraries(kiln PRIVATE kiln-core)
 
 basalt_test(kiln-wasm-test SOURCES test/WasmTest.cpp DEPENDS kiln-core)
+target_compile_definitions(kiln-wasm-test PRIVATE BASALT_TEST_SCRATCH_DIR="${CMAKE_CURRENT_BINARY_DIR}/test-data")
 basalt_test(kiln-update-test SOURCES test/UpdateTest.cpp DEPENDS kiln-core)
 
 find_package(Python3 COMPONENTS Interpreter QUIET)

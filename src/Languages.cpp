@@ -88,6 +88,9 @@ std::optional<Language> detectLanguage(const fs::path& root, std::optional<std::
     if (declared.has_value()) {
         return languageNamed(*declared);
     }
+    if (fs::is_regular_file(root / "main.lua")) {
+        return Language::Lua;
+    }
     if (fs::exists(root / "Cargo.toml")) {
         return Language::Rust;
     }

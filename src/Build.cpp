@@ -1,6 +1,7 @@
 #include "Build.hpp"
 
 #include "Embedded.hpp"
+#include "LuaCheck.hpp"
 #include "Plugin.hpp"
 #include "Process.hpp"
 #include "Toolchain.hpp"
@@ -752,8 +753,11 @@ std::expected<fs::path, std::string> buildPlugin(const fs::path& root, const Bui
         return std::unexpected("plugin.toml: " + std::string{wire::common::toml::tomlErrorMessage(table.error())});
     }
     const std::string main{table->string("main").value_or("plugin.wasm")};
+    if (isLuaMain(main)) {
+        return checkLuaPlugin(cleaned(root), main, options.target.value_or(manifestTarget(root)) == "proxy");
+    }
     if (!isWasmMain(main)) {
-        return std::unexpected("plugin.toml: `main` must name a .wasm module");
+        return std::unexpected("plugin.toml: `main` must name a .wasm module or a .lua script");
     }
     std::optional<Language> language = options.language;
     if (!language.has_value()) {
@@ -815,6 +819,9 @@ std::expected<fs::path, std::string> buildPlugin(const fs::path& root, const Bui
         break;
     case Language::Java:
         built = buildJava(context);
+        break;
+    case Language::Lua:
+        built = std::unexpected("a Lua plugin is checked, not compiled");
         break;
     }
     if (!built.has_value()) {

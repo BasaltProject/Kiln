@@ -85,6 +85,8 @@ std::string describe(const wasm::FuncType& type) {
 
 bool isWasmMain(const std::string& main) { return main.size() > 5 && main.ends_with(".wasm"); }
 
+bool isLuaMain(const std::string& main) { return main.size() > 4 && main.ends_with(".lua"); }
+
 fs::path builtModulePath(const fs::path& root, const std::string& main) {
     if (fs::is_regular_file(root / main)) {
         return root / main;

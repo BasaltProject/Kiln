@@ -15,6 +15,8 @@ namespace basalt::kiln {
 
 [[nodiscard]] bool isWasmMain(const std::string& main);
 
+[[nodiscard]] bool isLuaMain(const std::string& main);
+
 /// Checks a module against the plugin ABI of a target (`server` or `proxy`) without running it: imports, exports,
 /// memory and size.
 [[nodiscard]] std::vector<Diagnostic> verifyModule(std::span<const std::uint8_t> bytes, const std::string& file,

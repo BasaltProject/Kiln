@@ -17,8 +17,8 @@ static void say_int(const char* label, long long number) {
     }
     char digits[24];
     int d = 0;
-    unsigned long long magnitude = number < 0 ? 0ULL - static_cast<unsigned long long>(number)
-                                              : static_cast<unsigned long long>(number);
+    unsigned long long magnitude =
+        number < 0 ? 0ULL - static_cast<unsigned long long>(number) : static_cast<unsigned long long>(number);
     do {
         digits[d++] = static_cast<char>('0' + magnitude % 10);
         magnitude /= 10;
@@ -135,7 +135,7 @@ static void on_kick_command(basalt::proxy::core::Ctx ctx) {
     const auto source = basalt::proxy::commands::command_source_name(ctx);
     if (source.ok()) {
         basalt::proxy::admin::player_kick_json(basalt::proxy::players::player_by_name(source.c_str()),
-                                        "{\"text\":\"kicked by json\",\"color\":\"red\"}");
+                                               "{\"text\":\"kicked by json\",\"color\":\"red\"}");
     }
 }
 
@@ -145,9 +145,12 @@ void plugin_init() {
     basalt::proxy::values::Value root;
     basalt::proxy::admin::permission_provide(on_check, on_meta);
     basalt::proxy::admin::permission_changed();
-    say_int("register extra: ", basalt::proxy::admin::servers_register("extra", "127.0.0.1", 25599, "lobby", reason, sizeof reason - 1));
-    say_int("register again: ", basalt::proxy::admin::servers_register("extra", "127.0.0.1", 25599, "lobby", reason, sizeof reason - 1));
-    say_int("register bad port: ", basalt::proxy::admin::servers_register("bad", "127.0.0.1", 0, "", reason, sizeof reason - 1));
+    say_int("register extra: ",
+            basalt::proxy::admin::servers_register("extra", "127.0.0.1", 25599, "lobby", reason, sizeof reason - 1));
+    say_int("register again: ",
+            basalt::proxy::admin::servers_register("extra", "127.0.0.1", 25599, "lobby", reason, sizeof reason - 1));
+    say_int("register bad port: ",
+            basalt::proxy::admin::servers_register("bad", "127.0.0.1", 0, "", reason, sizeof reason - 1));
     say_int("unregister extra: ", basalt::proxy::admin::servers_unregister("extra"));
     say_int("unregister lobby: ", basalt::proxy::admin::servers_unregister("lobby"));
     say_int("unregister none: ", basalt::proxy::admin::servers_unregister("never"));

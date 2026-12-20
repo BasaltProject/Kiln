@@ -2,12 +2,18 @@
 #include "Wasm.hpp"
 
 #include "AbiTable.hpp"
+#include "Languages.hpp"
+#include "Plugin.hpp"
+#include "Project.hpp"
+#include "Scaffold.hpp"
 #include "WasmCheck.hpp"
 
 #include <doctest/doctest.h>
 
 #include <algorithm>
 #include <cstdint>
+#include <filesystem>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -82,4 +88,24 @@ TEST_CASE("the ABI table is derived from the header") {
     REQUIRE(config != kImports.end());
     CHECK(config->parameters == "iil");
     CHECK(config->result == 'l');
+}
+
+using namespace basalt::kiln;
+
+TEST_CASE("a lua plugin is checked for syntax and packed with its scripts") {
+    namespace fs = std::filesystem;
+    const fs::path root = fs::path{BASALT_TEST_SCRATCH_DIR} / "lua_plugin";
+    fs::remove_all(root);
+    REQUIRE(scaffold(root, "demo", "Demo", Language::Lua, "server").empty());
+    const fs::path plugin = root / "demo";
+    CHECK(verifyPlugin(plugin).empty());
+    const auto project = Project::open(plugin);
+    REQUIRE(project.has_value());
+    CHECK(std::ranges::any_of(project->files, [](const ProjectFile& file) { return file.name == "main.lua"; }));
+
+    std::ofstream{plugin / "main.lua"} << "local a = \n\nbasalt.on(";
+    const std::vector<Diagnostic> problems = verifyPlugin(plugin);
+    REQUIRE(problems.size() == 1);
+    CHECK(problems.front().file == "main.lua");
+    CHECK(problems.front().line == 3);
 }
