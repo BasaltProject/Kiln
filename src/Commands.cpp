@@ -108,7 +108,7 @@ std::vector<std::string_view> toolchainsFor(std::string_view name) {
 
 int runNew(const std::vector<std::string>& args) {
     std::vector<std::string> positional;
-    Language language = Language::Cpp;
+    Language language = Language::Lua;
     std::string target = "server";
     for (std::size_t i = 1; i < args.size(); ++i) {
         if (args[i] == "--lang" && i + 1 < args.size()) {

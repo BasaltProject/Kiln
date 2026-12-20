@@ -17,6 +17,7 @@ struct LanguageInfo {
 };
 
 inline constexpr std::array<LanguageInfo, 10> kLanguages{{
+    {Language::Lua, "lua", "Lua"},
     {Language::Cpp, "cpp", "C++"},
     {Language::C, "c", "C"},
     {Language::Zig, "zig", "Zig"},
@@ -26,7 +27,6 @@ inline constexpr std::array<LanguageInfo, 10> kLanguages{{
     {Language::Kotlin, "kotlin", "Kotlin"},
     {Language::CSharp, "csharp", "C#"},
     {Language::Java, "java", "Java"},
-    {Language::Lua, "lua", "Lua"},
 }};
 
 [[nodiscard]] const LanguageInfo& infoOf(Language language);
